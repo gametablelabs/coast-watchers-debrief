@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background: rgb(170, 203, 135) / #aacb87 -->
+  <rect width="64" height="64" fill="rgb(170, 203, 135)"/>
+
+  <g stroke="#181818" fill="none" stroke-linecap="round">
+    <!-- Horizontal Base Plate (y=57, leaving 7px bottom margin) -->
+    <line x1="24" y1="57" x2="40" y2="57" stroke-width="3.5"/>
+
+    <!-- Vertical Mast -->
+    <line x1="32" y1="27" x2="32" y2="57" stroke-width="3.5"/>
+
+    <!-- Masthead Ball (solid, centered at x=32, y=24) -->
+    <circle cx="32" cy="24" r="3" fill="#181818" stroke="none"/>
+
+    <!-- Left Radio Waves (nested concentric arcs radiating from masthead at x=32, y=24; apex reaches y=7) -->
+    <path d="M 25 17 A 10 10 0 0 0 25 31" stroke-width="2.5"/>
+    <path d="M 19 12 A 17 17 0 0 0 19 36" stroke-width="2.5"/>
+    <path d="M 13 7  A 24 24 0 0 0 13 41" stroke-width="2.5"/>
+
+    <!-- Right Radio Waves (nested concentric arcs radiating from masthead at x=32, y=24; apex reaches y=7) -->
+    <path d="M 39 17 A 10 10 0 0 1 39 31" stroke-width="2.5"/>
+    <path d="M 45 12 A 17 17 0 0 1 45 36" stroke-width="2.5"/>
+    <path d="M 51 7  A 24 24 0 0 1 51 41" stroke-width="2.5"/>
+  </g>
+</svg>

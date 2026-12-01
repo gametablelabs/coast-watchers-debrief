@@ -1,0 +1,691 @@
+:root {
+  --sheet-bg: #e8eae6;
+  --box-bg: rgba(255, 255, 255, 0.28);
+  --ink-black: #181818;
+  --line-gray: #3a3a3a;
+  --font-main: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-display-serif: 'Noto Serif Display', 'Bernard MT Condensed', 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #c9ccc6;
+  font-family: var(--font-main);
+  color: var(--ink-black);
+  padding: 28px 20px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Compromise Aspect Ratio with Generous Outer Sheet Margins */
+.sheet-page {
+  background-color: var(--sheet-bg);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+  width: 870px;
+  min-width: 870px;
+  min-height: 950px;
+  padding: 38px 44px 40px;
+  border: 1px solid #888;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Helpers */
+.condensed-title {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.display-serif {
+  font-family: var(--font-display-serif);
+  font-weight: 800;
+  font-stretch: extra-condensed;
+  font-variation-settings: "wdth" 62.5;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.card-name {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.15px;
+  text-transform: uppercase;
+}
+
+/* Top Header */
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1.5px solid var(--line-gray);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.35rem;
+}
+
+.situation-circle {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.75px solid var(--ink-black);
+  background-color: #f4f5f3;
+  text-align: center;
+  text-align-last: center;
+  font-family: var(--font-condensed);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  margin-bottom: -6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header-center {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.reset-button {
+  background: transparent;
+  border: 1px solid #7a7d78;
+  color: #4a4d48;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 120ms ease-in-out;
+}
+
+.reset-button:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--ink-black);
+  border-color: var(--ink-black);
+}
+
+.header-right {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 1.2rem;
+}
+
+/* Strict Two-Column Grid: Left = Japanese (col 1), Right = Allied (col 2) */
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1.48fr 1fr 0.48fr 0.95fr auto;
+  column-gap: 26px;
+  row-gap: 13px;
+  position: relative;
+  flex: 1;
+}
+
+/* Center Vertical Divider Line */
+.sheet-grid::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 105px;
+  left: 50%;
+  width: 1.5px;
+  background-color: var(--line-gray);
+  transform: translateX(-50%);
+}
+
+.jp-header,
+.jp-col,
+.jp-footer {
+  grid-column: 1;
+}
+
+.al-header,
+.al-col,
+.al-footer {
+  grid-column: 2;
+}
+
+.col-header {
+  padding-top: 2px;
+  margin-bottom: -6px;
+  align-self: end;
+}
+
+.faction-heading {
+  font-family: var(--font-display-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  font-stretch: extra-condensed;
+  font-variation-settings: "wdth" 62.5;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Section Score Boxes */
+.score-box {
+  border: 1.5px solid var(--ink-black);
+  background-color: var(--box-bg);
+  padding: 11px 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  margin-bottom: 9px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Eight-Pointed Star VP Badge */
+.vp-shield {
+  position: absolute;
+  top: -22px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background-color: var(--ink-black);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-main);
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+  clip-path: polygon(
+    50% 0%,
+    63.4% 17.7%,
+    85.4% 14.6%,
+    82.3% 36.6%,
+    100% 50%,
+    82.3% 63.4%,
+    85.4% 85.4%,
+    63.4% 82.3%,
+    50% 100%,
+    36.6% 82.3%,
+    14.6% 85.4%,
+    17.7% 63.4%,
+    0% 50%,
+    17.7% 36.6%,
+    14.6% 14.6%,
+    36.6% 17.7%
+  );
+}
+
+/* Rows & Inputs inside Boxes */
+.box-rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+}
+
+.row-2col {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr 44px;
+  align-items: baseline;
+  column-gap: 5px;
+}
+
+.row-1col {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: baseline;
+  column-gap: 6px;
+  font-size: 0.83rem;
+}
+
+.bottom-align-row {
+  margin-top: auto;
+}
+
+.row-calc {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr 44px;
+  align-items: baseline;
+  column-gap: 6px;
+  font-size: 0.85rem;
+}
+
+/* Checkboxes */
+.check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.double-check {
+  gap: 3px;
+}
+
+.split-checks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 1.4px solid var(--ink-black);
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  transform: scale(0);
+  transition: 80ms transform ease-in-out;
+  background-color: var(--ink-black);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Underlined Inputs */
+.line-input {
+  border: none;
+  border-bottom: 1.3px solid var(--ink-black);
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-black);
+  height: 19px;
+  padding: 0 2px;
+}
+
+/* Ending Turn Display - Matches Situation value display type */
+.line-input.turn-line {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 65px;
+  height: 26px;
+  font-family: var(--font-condensed);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+}
+
+/* Consistent, standard-sized dropdown menu items for both Situation and Ending Turn */
+.situation-circle option,
+.line-input.turn-line option {
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-black);
+  background-color: #fff;
+}
+
+.line-input:focus,
+.situation-circle:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Rightmost VP field sign prefix wrapper (+ for Japanese, - for Allied) */
+.sign-input-wrap {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1.3px solid var(--ink-black);
+  height: 19px;
+  padding-left: 2px;
+}
+
+.sign-input-wrap:not(.readonly-wrap):focus-within {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.vp-sign {
+  font-family: var(--font-main);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  user-select: none;
+  line-height: 1;
+}
+
+.sign-input-wrap .line-input {
+  border-bottom: none;
+  height: 100%;
+  width: 100%;
+  padding: 0 1px;
+}
+
+.sign-input-wrap .line-input:focus {
+  background-color: transparent;
+}
+
+/* Read-only calculated fields */
+.line-input[readonly],
+.total-box[readonly] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.line-input[readonly]:focus,
+.total-box[readonly]:focus {
+  outline: none;
+  background-color: transparent;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.vp-line {
+  width: 100%;
+}
+
+.calc-multiplier {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+}
+
+.mult-line {
+  width: 56px;
+}
+
+.mult-label {
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  margin-left: 2px;
+}
+
+/* Notes & Footnotes */
+.notes-group {
+  margin: 3px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.note-line {
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.28;
+}
+
+.footnote-tight {
+  margin-top: 2px;
+}
+
+/* Footers & Totals */
+.jp-footer,
+.al-footer {
+  display: flex;
+  flex-direction: column;
+}
+
+.total-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.jp-total-bar {
+  border-bottom: 1.5px solid var(--line-gray);
+  margin-right: -13px;
+  padding-right: 13px;
+}
+
+/* Bottom-left Coast Watchers graphic (supersampled at 4x to prevent jagged edges), credits, and Notes area */
+.footer-logo-wrap {
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 16px;
+  flex: 1;
+}
+
+.logo-credit-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cw-logo-scaler {
+  width: 88px;
+  height: 63px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cw-logo-img {
+  width: 352px;
+  height: auto;
+  display: block;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  transform: scale(0.25);
+  transform-origin: top left;
+  clip-path: inset(8px);
+  image-rendering: auto;
+  filter: url(#cw-ink-filter);
+  -webkit-filter: url(#cw-ink-filter);
+}
+
+.logo-credits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 1px;
+  line-height: 1.15;
+}
+
+.credit-author {
+  font-family: var(--font-condensed);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.credit-copyright {
+  font-family: var(--font-main);
+  font-size: 0.52rem;
+  font-weight: 600;
+}
+
+.credit-permission {
+  font-family: var(--font-main);
+  font-size: 0.48rem;
+  line-height: 1;
+  font-weight: 500;
+  margin-top: 1px;
+  color: #4a4d48;
+}
+
+/* Free-text Notes box in bottom unused whitespace */
+.notes-box {
+  flex: 1;
+  margin-right: -78px;
+  border: 1px solid #9a9d98;
+  background-color: rgba(255, 255, 255, 0.22);
+  padding: 4px 7px 5px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.notes-box:focus-within {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-color: #7a7d78;
+}
+
+.notes-label {
+  font-family: var(--font-main);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #767974;
+  line-height: 1.1;
+  margin-bottom: 2px;
+  user-select: none;
+}
+
+.notes-field {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink-black);
+}
+
+.notes-field:focus {
+  outline: none;
+}
+
+.al-total-bar {
+  border-bottom: 1.5px solid var(--line-gray);
+  margin-left: -13px;
+  padding-left: 13px;
+}
+
+/* Truncated horizontal line above Victory checkboxes, ending just left of JAPANESE VICTORY */
+.net-total-bar {
+  border-bottom: 1.5px solid var(--line-gray);
+  margin-left: 74px;
+  padding-top: 6px;
+}
+
+.total-label {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+
+.total-box {
+  width: 60px;
+  height: 32px;
+  border: 1.5px solid var(--ink-black);
+  background-color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Victory Checkboxes */
+.victory-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+  padding-top: 12px;
+}
+
+.victory-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.readonly-check,
+.readonly-check input[type="checkbox"] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.victory-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+}
+
+.victory-check input[type="checkbox"]::before {
+  width: 9px;
+  height: 9px;
+}
+
+/* Single-Page Full-Scale Print Rules */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.35in 0.4in;
+  }
+  body {
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .sheet-page {
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 14px 18px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
